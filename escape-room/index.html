@@ -95,7 +95,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
   <section class="screen on" id="s-start">
     <h2>Η αποστολή σας</h2>
     <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>4 λεπτά</span></p>
-    <p class="lead">Τρεις συνάδελφοι από διαφορετικά γνωστικά αντικείμενα διαπίστωσαν ότι οι φοιτητές τους δείχνουν χαμηλό ενδιαφέρον για το μάθημα και έχουν μειωμένη συμμετοχή. Βοηθήστε τους να επιλέξουν το ψηφιακό εργαλείο που ταιριάζει καλύτερα σε αυτό που θέλουν να βελτιώσουν, ώστε να ενισχυθεί η ενεργός συμμετοχή των φοιτητών.</p>
+    <p class="lead">Τρεις συνάδελφοι από διαφορετικά γνωστικά αντικείμενα διαπίστωσαν ότι οι φοιτητές τους δείχνουν χαμηλό ενδιαφέρον για το μάθημα και έχουν μειωμένη συμμετοχή. Βοηθήστε τους να επιλέξουν το καταλληλότερο ψηφιακό εργαλείο για αυτό που θέλουν να βελτιώσουν, ώστε να ενισχυθεί η ενεργός συμμετοχή των φοιτητών.</p>
     <div class="card"><b>Οδηγίες παιχνιδιού</b>
       <ol style="margin:8px 0 0;padding-left:20px;line-height:1.45">
         <li>Κάθε κλειδαριά έχει ένα σενάριο με ένα αυθεντικό πρόβλημα. Επιλέξτε το ψηφιακό εργαλείο που θα εξυπηρετήσει καλύτερα την επίλυσή του.</li>
@@ -211,12 +211,14 @@ function tab(p){document.querySelectorAll('.pane').forEach(d=>d.classList.toggle
 $('toCard').addEventListener('click',()=>tab('p-card'));
 $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Αξιολόγηση της μάθησης'];
  const v=n=>n===0?$('f1').value.trim():[...document.querySelectorAll('#f'+(n+1)+' input:checked')].map(x=>x.value).join(', ');
+ const ACC={'Πόντοι':'πόντους','Εμβλήματα':'εμβλήματα','Πίνακας κατάταξης':'πίνακα κατάταξης','Επίπεδα':'επίπεδα','Χρονικό όριο':'χρονικό όριο','Άμεση ανατροφοδότηση':'άμεση ανατροφοδότηση','Αφήγηση':'αφήγηση','Συνεργασία':'συνεργασία','Κουίζ με άμεση ανατροφοδότηση':'κουίζ με άμεση ανατροφοδότηση','Κάρτα εξόδου':'κάρτα εξόδου','Παρατήρηση με κριτήρια':'παρατήρηση με κριτήρια','Παρουσίαση με ετεροαξιολόγηση':'παρουσίαση με ετεροαξιολόγηση'};
+ const acc=s=>s.split(', ').map(x=>ACC[x]||x).join(', ');
  const and=s=>{const a=s.split(', ');return a.length>1?a.slice(0,-1).join(', ')+' και '+a.at(-1):s};
  const miss=L.filter((l,n)=>!v(n));
  if(!miss.length&&document.querySelectorAll('#f3 input:checked').length<2)miss.push('τουλάχιστον δύο στοιχεία παιχνιδοποίησης');
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια (20 δευτερόλεπτα)</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(v(2).toLowerCase())+'. Θα ελέγξουμε τη μάθηση με '+v(3).toLowerCase()+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά έναν λόγο: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια (20 δευτερόλεπτα)</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
