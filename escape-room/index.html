@@ -135,6 +135,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
 
   <section class="screen" id="s-done">
     <h2>Η πόρτα άνοιξε</h2>
+    <div class="msg good on" id="score"></div>
     <p class="lead">Σχεδιάστε τώρα μία δραστηριότητα διάδρασης για ένα από τα μαθήματά σας.</p>
     <button class="btn primary" id="toCard" style="width:100%">Άνοιγμα της κάρτας σχεδιασμού</button>
   </section>
@@ -175,7 +176,7 @@ const DATA={
   {f:"Φυσική",p:"Πριν από την εξέταση οι φοιτητές δεν έχουν κίνητρο να κάνουν επανάληψη. Η επανάληψη στην τάξη τους φαίνεται βαρετή.",n:"Η καθηγήτρια θέλει να κάνει την επανάληψη πρόκληση, με ένα ζωντανό κουίζ στην τάξη, πόντους για την ταχύτητα και πίνακα κατάταξης.",a:1,h:"Ποιο εργαλείο είναι γνωστό για τον πίνακα κατάταξης;"},
   {f:"Βιολογία",p:"Κάθε ομάδα κάνει παρατηρήσεις στο μικροσκόπιο, αλλά δεν δείχνει ενδιαφέρον για τη δουλειά των άλλων ομάδων ούτε τη σχολιάζει.",n:"Ο καθηγητής θέλει κάθε ομάδα να αναρτά μια φωτογραφία από το μικροσκόπιο σε κοινό ψηφιακό πίνακα και να σχολιάζει τις αναρτήσεις των άλλων ομάδων.",a:2,h:"Ποιο εργαλείο λειτουργεί σαν κοινός ψηφιακός πίνακας με σχόλια;"}]
 };
-let team=null,i=0,won=[],typed=[],left=240,tick=null;
+let team=null,i=0,won=[],typed=[],left=240,tick=null,firstWrong=[0,0,0];
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'smooth'})};
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -195,15 +196,15 @@ function showGood(n){$('good').innerHTML=`Σωστό. Η κλειδαριά ${i+
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('good').classList.contains('on'))return;
  const q=DATA[team][i],n=+b.dataset.n;
  if(n===q.a){b.classList.add('right');$('hint').classList.remove('on');won.push(n);progress();showGood(n)}
- else{b.classList.add('wrong');b.disabled=true;$('hint').textContent='Όχι ακόμη. Υπόδειξη: '+q.h+' Δοκιμάστε ξανά.';$('hint').classList.add('on')}});
+ else{b.classList.add('wrong');b.disabled=true;firstWrong[i]++;$('hint').textContent='Όχι ακόμη. Υπόδειξη: '+q.h+' Δοκιμάστε ξανά.';$('hint').classList.add('on')}});
 $('next').addEventListener('click',()=>{if(i<2){i++;renderLock()}else{typed=[];drawSlots();show('s-code')}});
 $('prev').addEventListener('click',()=>{if(i>0){i--;renderLock()}});
 $('back3').addEventListener('click',()=>{i=2;renderLock();show('s-lock')});
-document.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',()=>{team=b.dataset.team;i=0;won=[];progress();renderLock();startTimer();show('s-lock')}));
+document.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',()=>{team=b.dataset.team;i=0;won=[];firstWrong=[0,0,0];progress();renderLock();startTimer();show('s-lock')}));
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function drawSlots(){for(let n=0;n<3;n++)$('c'+n).textContent=typed[n]??'';$('codeMsg').classList.remove('on')}
 $('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k===undefined)return;
- if(k==='⌫')typed.pop();else if(k==='✓'){if(typed.join('')===won.join('')){clearInterval(tick);$('leaf').style.transform='perspective(400px) rotateY(-70deg)';show('s-done');return}else{$('codeMsg').classList.add('on');typed=[];}}
+ if(k==='⌫')typed.pop();else if(k==='✓'){if(typed.join('')===won.join('')){clearInterval(tick);$('leaf').style.transform='perspective(400px) rotateY(-70deg)';const f=firstWrong.filter(x=>x===0).length;$('score').innerHTML='Σωστή επιλογή με την πρώτη προσπάθεια: <b>'+f+' από 3</b> σενάρια.';show('s-done');return}else{$('codeMsg').classList.add('on');typed=[];}}
  else if(typed.length<3)typed.push(k);
  for(let n=0;n<3;n++)$('c'+n).textContent=typed[n]??''});
 $('reset').addEventListener('click',()=>{clearInterval(tick);team=null;won=[];typed=[];progress();$('leaf').style.transform='';$('timer').textContent='4:00';$('timer').classList.remove('warn');show('s-start')});
@@ -218,7 +219,7 @@ $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησ
  if(!miss.length&&document.querySelectorAll('#f3 input:checked').length<2)miss.push('τουλάχιστον δύο στοιχεία παιχνιδοποίησης');
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά, με μία πρόταση, έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια</b><br>Σωστή επιλογή με την πρώτη προσπάθεια: '+firstWrong.filter(x=>x===0).length+' από 3 σενάρια.<br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά, με μία πρόταση, έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
