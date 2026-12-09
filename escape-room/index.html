@@ -149,8 +149,8 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
       <label>3. Στοιχεία παιχνιδοποίησης (επιλέξτε όσα θα χρησιμοποιήσετε)</label><div id="f3" class="els"><label class="el"><input type="checkbox" value="Πόντοι και κατάταξη"> Πόντοι και κατάταξη</label><label class="el"><input type="checkbox" value="Επίπεδα"> Επίπεδα</label><label class="el"><input type="checkbox" value="Άμεση ανατροφοδότηση"> Άμεση ανατροφοδότηση</label><label class="el"><input type="checkbox" value="Χρονικό όριο"> Χρονικό όριο</label><label class="el"><input type="checkbox" value="Αφήγηση"> Αφήγηση</label><label class="el"><input type="checkbox" value="Συνεργασία"> Συνεργασία</label></div>
       <label>4. Πώς θα αξιολογήσετε τη μάθηση (επιλέξτε ένα)</label><div id="f4" class="els"><label class="el"><input type="radio" name="assess" value="Κουίζ με άμεση ανατροφοδότηση"> Κουίζ με άμεση ανατροφοδότηση</label><label class="el"><input type="radio" name="assess" value="Κάρτα εξόδου"> Κάρτα εξόδου</label><label class="el"><input type="radio" name="assess" value="Παρατήρηση με κριτήρια"> Παρατήρηση με κριτήρια</label><label class="el"><input type="radio" name="assess" value="Παρουσίαση με ετεροαξιολόγηση"> Παρουσίαση με ετεροαξιολόγηση</label></div>
     </div>
-    <button class="btn primary" id="copy" style="width:100%">Αντιγραφή της κάρτας</button>
-    <div class="msg good" id="copied">Η κάρτα αντιγράφηκε.</div>
+    <button class="btn primary" id="copy" style="width:100%">Ολοκλήρωση της κάρτας</button>
+    <div class="msg good" id="copied"></div>
 
   <p class="small">Δεν αποθηκεύεται κανένα στοιχείο. <button class="link" id="reset">Από την αρχή</button></p>
 </main>
@@ -203,8 +203,12 @@ $('reset').addEventListener('click',()=>{clearInterval(tick);team=null;won=[];ty
 function tab(p){document.querySelectorAll('.pane').forEach(d=>d.classList.toggle('on',d.id===p));if(p==='p-card'){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('.door').style.display='none'}else{document.querySelector('.door').style.display=''}window.scrollTo({top:0})}
 $('toCard').addEventListener('click',()=>tab('p-card'));
 $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Αξιολόγηση της μάθησης'];
- const t='Κάρτα σχεδιασμού'+(team?' Ομάδα '+(team==='A'?'Α':'Β'):'')+'\n'+L.map((l,n)=>l+': '+(n===0?$('f1').value:[...document.querySelectorAll('#f'+(n+1)+' input:checked')].map(x=>x.value).join(', '))).join('\n');
- try{navigator.clipboard.writeText(t).then(()=>$('copied').classList.add('on'),()=>{})}catch(e){}});
+ const v=n=>n===0?$('f1').value.trim():[...document.querySelectorAll('#f'+(n+1)+' input:checked')].map(x=>x.value).join(', ');
+ const miss=L.filter((l,n)=>!v(n));
+ if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
+ $('copied').className='msg good on';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b> <span style="font-weight:400">Ένα μέλος της ομάδας την παρουσιάζει στην ολομέλεια σε 20 δευτερόλεπτα, διαβάζοντας από αυτή την οθόνη. Πείτε και γιατί επιλέξατε αυτό το εργαλείο.</span><div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5">'+L.map((l,n)=>'<b>'+l+':</b> '+v(n).replace(/</g,'&lt;')).join('<br>')+'</div>';
+ $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
 </script>
