@@ -133,7 +133,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
       <label for="f1">1. Μάθημα και μαθησιακός στόχος</label><input id="f1" placeholder="π.χ. Βιολογία: αναγνωρίζουν κύτταρα">
       <label for="f2">2. Ψηφιακό εργαλείο</label><input id="f2">
       <label>3. Στοιχεία παιχνιδοποίησης (επιλέξτε όσα θα χρησιμοποιήσετε)</label><div id="f3" class="els"><label class="el"><input type="checkbox" value="Πόντοι και κατάταξη"> Πόντοι και κατάταξη</label><label class="el"><input type="checkbox" value="Επίπεδα"> Επίπεδα</label><label class="el"><input type="checkbox" value="Άμεση ανατροφοδότηση"> Άμεση ανατροφοδότηση</label><label class="el"><input type="checkbox" value="Χρονικό όριο"> Χρονικό όριο</label><label class="el"><input type="checkbox" value="Αφήγηση"> Αφήγηση</label><label class="el"><input type="checkbox" value="Συνεργασία"> Συνεργασία</label></div>
-      <label for="f4">4. Πώς θα ελέγξετε τη μάθηση</label><textarea id="f4" rows="2"></textarea>
+      <label for="f4">4. Πώς θα αξιολογήσετε τη μάθηση</label><textarea id="f4" rows="2"></textarea>
     </div>
     <button class="btn primary" id="copy" style="width:100%">Αντιγραφή της κάρτας</button>
     <div class="msg good" id="copied">Η κάρτα αντιγράφηκε.</div>
@@ -184,7 +184,7 @@ $('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.datase
 $('reset').addEventListener('click',()=>{clearInterval(tick);team=null;won=[];typed=[];progress();$('leaf').style.transform='';$('timer').textContent='4:00';$('timer').classList.remove('warn');show('s-start')});
 function tab(p){document.querySelectorAll('.pane').forEach(d=>d.classList.toggle('on',d.id===p));if(p==='p-card'){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('.door').style.display='none'}else{document.querySelector('.door').style.display=''}window.scrollTo({top:0})}
 $('toCard').addEventListener('click',()=>tab('p-card'));
-$('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Έλεγχος της μάθησης'];
+$('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Αξιολόγηση της μάθησης'];
  const t='Κάρτα σχεδιασμού'+(team?' Ομάδα '+(team==='A'?'Α':'Β'):'')+'\n'+L.map((l,n)=>l+': '+(n===2?[...document.querySelectorAll('#f3 input:checked')].map(x=>x.value).join(', '):$('f'+(n+1)).value)).join('\n');
  try{navigator.clipboard.writeText(t).then(()=>$('copied').classList.add('on'),()=>{})}catch(e){}});
 $('reset').addEventListener('click',()=>tab('p-escape'));
