@@ -95,7 +95,16 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
   <section class="screen on" id="s-start">
     <h2>Η αποστολή σας</h2>
     <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>4 λεπτά</span></p>
-    <p class="lead">Τρεις συνάδελφοι από διαφορετικά γνωστικά αντικείμενα διαπίστωσαν ότι οι φοιτητές τους δείχνουν χαμηλό ενδιαφέρον για το μάθημα και συμμετέχουν ελάχιστα. Επιλέξτε το καταλληλότερο ψηφιακό εργαλείο για να ενισχύσει ο καθένας τη συμμετοχή των φοιτητών του. Κάθε σωστή επιλογή ανοίγει μία κλειδαριά και δίνει ένα ψηφίο του κωδικού της πόρτας.</p>
+    <p class="lead">Τρεις συνάδελφοι από διαφορετικά γνωστικά αντικείμενα διαπίστωσαν ότι οι φοιτητές τους δείχνουν χαμηλό ενδιαφέρον για το μάθημα και συμμετέχουν ελάχιστα. Επιλέξτε το καταλληλότερο ψηφιακό εργαλείο για κάθε συνάδελφο, ώστε να ενισχυθεί η συμμετοχή των φοιτητών.</p>
+    <div class="card"><b>Πώς παίζετε</b>
+      <ol style="margin:8px 0 0;padding-left:20px;line-height:1.45">
+        <li>Κάθε κλειδαριά έχει ένα σενάριο. Επιλέξτε το καταλληλότερο εργαλείο.</li>
+        <li>Κάθε σωστή επιλογή ανοίγει την κλειδαριά και σας δίνει ένα ψηφίο. Σημειώστε το.</li>
+        <li>Αν κάνετε λάθος, βλέπετε μια υπόδειξη και δοκιμάζετε ξανά, όσες φορές χρειαστεί.</li>
+        <li>Μπορείτε να γυρίσετε πίσω σε προηγούμενη κλειδαριά.</li>
+        <li>Με τα τρία ψηφία, με τη σειρά των κλειδαριών, ανοίγετε την πόρτα. Πίσω από την πόρτα σας περιμένει η κάρτα σχεδιασμού.</li>
+      </ol>
+    </div>
     <div class="card"><b>Χρόνος:</b> περίπου 1,5 λεπτό για τις κλειδαριές και 2,5 λεπτά για την κάρτα σχεδιασμού. Ένα κινητό ανά ομάδα, οι αποφάσεις παίρνονται από κοινού.</div>
     <div class="big">
       <button class="btn primary" data-team="A">Είμαστε η Ομάδα Α</button>
@@ -112,6 +121,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
     <div class="msg hint" id="hint"></div>
     <div class="msg good" id="good"></div>
     <button class="btn primary" id="next" style="display:none;width:100%">Επόμενη κλειδαριά</button>
+    <button class="link" id="prev" style="display:none;margin-top:10px">← Προηγούμενη κλειδαριά</button>
   </section>
 
   <section class="screen" id="s-code">
@@ -120,6 +130,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
     <div class="slots"><div id="c0"></div><div id="c1"></div><div id="c2"></div></div>
     <div class="pad" id="pad"></div>
     <div class="msg hint" id="codeMsg">Λάθος κωδικός. Θυμηθείτε τη σειρά των κλειδαριών.</div>
+    <button class="link" id="back3" style="margin-top:10px">← Πίσω στις κλειδαριές</button>
   </section>
 
   <section class="screen" id="s-done">
@@ -154,8 +165,8 @@ const DATA={
   {f:"Δημοσιογραφία",p:"Οι φοιτητές βαριούνται τη θεωρία για τις ψευδείς ειδήσεις.",n:"Η καθηγήτρια θέλει μια αποστολή με ιστορία και βήματα, όπου κάθε σωστή απάντηση ανοίγει το επόμενο βήμα.",a:4,h:"Σε τι είδους δραστηριότητα συμμετέχετε αυτή τη στιγμή;"}],
  B:[
   {f:"Δημοσιογραφία",p:"Οι φοιτητές διστάζουν να πουν τη γνώμη τους μπροστά σε άλλους.",n:"Ο καθηγητής θέλει ανώνυμη ψηφοφορία για το αν ένας τίτλος είναι παραπλανητικός, χωρίς βαθμολογία, με τα αποτελέσματα ζωντανά στην οθόνη.",a:3,h:"Ποιο εργαλείο δείχνει ανώνυμες απαντήσεις ζωντανά, χωρίς να μετρά πόντους;"},
-  {f:"Φυσική",p:"Πριν από την εξέταση οι φοιτητές δεν κάνουν επανάληψη.",n:"Ο καθηγητής θέλει ένα ζωντανό κουίζ στην τάξη, με πόντους για την ταχύτητα και πίνακα κατάταξης.",a:1,h:"Ποιο εργαλείο είναι γνωστό για τον πίνακα κατάταξης;"},
-  {f:"Βιολογία",p:"Οι ομάδες δεν μοιράζονται τις παρατηρήσεις τους.",n:"Η καθηγήτρια θέλει κάθε ομάδα να αναρτά μια φωτογραφία από το μικροσκόπιο σε κοινό ψηφιακό πίνακα και να σχολιάζει τις αναρτήσεις των άλλων.",a:2,h:"Ποιο εργαλείο λειτουργεί σαν κοινός ψηφιακός πίνακας με σχόλια;"}]
+  {f:"Φυσική",p:"Πριν από την εξέταση οι φοιτητές δεν κάνουν επανάληψη.",n:"Η καθηγήτρια θέλει ένα ζωντανό κουίζ στην τάξη, με πόντους για την ταχύτητα και πίνακα κατάταξης.",a:1,h:"Ποιο εργαλείο είναι γνωστό για τον πίνακα κατάταξης;"},
+  {f:"Βιολογία",p:"Οι ομάδες δεν μοιράζονται τις παρατηρήσεις τους.",n:"Ο καθηγητής θέλει κάθε ομάδα να αναρτά μια φωτογραφία από το μικροσκόπιο σε κοινό ψηφιακό πίνακα και να σχολιάζει τις αναρτήσεις των άλλων.",a:2,h:"Ποιο εργαλείο λειτουργεί σαν κοινός ψηφιακός πίνακας με σχόλια;"}]
 };
 let team=null,i=0,won=[],typed=[],left=240,tick=null;
 const $=id=>document.getElementById(id);
@@ -165,18 +176,22 @@ function startTimer(){clearInterval(tick);left=240;$('timer').textContent=fmt(le
  tick=setInterval(()=>{left=Math.max(0,left-1);$('timer').textContent=left?fmt(left):"Τέλος χρόνου";if(left<=30)$('timer').classList.add('warn');if(!left)clearInterval(tick)},1000)}
 function progress(){document.querySelectorAll('.keys span').forEach((k,n)=>k.classList.toggle('on',n<won.length));
  for(let n=0;n<3;n++){const g=$('l'+n),open=n<won.length;g.style.opacity=open?0:1;g.setAttribute('transform',`translate(${110+n*40} ${open?120:150})`)}}
-function renderLock(){const q=DATA[team][i];
+function renderLock(){const q=DATA[team][i],solved=i<won.length;
  $('lockNo').textContent=`Ομάδα ${team==='A'?'Α':'Β'}, κλειδαριά ${i+1} από 3`;
  $('field').textContent=q.f;$('scenario').innerHTML='<p style="margin:6px 0"><b>Πρόβλημα:</b> '+q.p+'</p><p style="margin:6px 0 0"><b>Τι θέλει:</b> '+q.n+'</p>';
  $('tools').innerHTML=TOOLS.map((t,n)=>`<button class="btn" data-n="${n+1}"><b>${n+1}</b>${t}</button>`).join('');
- ['hint','good'].forEach(x=>$(x).classList.remove('on'));$('next').style.display='none'}
+ ['hint','good'].forEach(x=>$(x).classList.remove('on'));$('next').style.display='none';
+ $('prev').style.display=i>0?'inline':'none';
+ if(solved){const b=document.querySelector(`#tools button[data-n="${q.a}"]`);b.classList.add('right');showGood(q.a)}}
+function showGood(n){$('good').innerHTML=`Σωστό. Η κλειδαριά ${i+1} άνοιξε. Ψηφίο για την πόρτα:<span class="digit">${n}</span>`;$('good').classList.add('on');
+ $('next').textContent=i<2?'Επόμενη κλειδαριά':'Πάμε στην πόρτα';$('next').style.display='flex'}
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('good').classList.contains('on'))return;
  const q=DATA[team][i],n=+b.dataset.n;
- if(n===q.a){b.classList.add('right');$('hint').classList.remove('on');won.push(n);progress();
-  $('good').innerHTML=`Σωστό. Ψηφίο του κωδικού:<span class="digit">${n}</span>`;$('good').classList.add('on');
-  $('next').textContent=i<2?'Επόμενη κλειδαριά':'Πάμε στην πόρτα';$('next').style.display='flex'}
- else{b.classList.add('wrong');b.disabled=true;$('hint').textContent='Υπόδειξη: '+q.h;$('hint').classList.add('on')}});
+ if(n===q.a){b.classList.add('right');$('hint').classList.remove('on');won.push(n);progress();showGood(n)}
+ else{b.classList.add('wrong');b.disabled=true;$('hint').textContent='Όχι ακόμη. Υπόδειξη: '+q.h+' Δοκιμάστε ξανά.';$('hint').classList.add('on')}});
 $('next').addEventListener('click',()=>{if(i<2){i++;renderLock()}else{typed=[];drawSlots();show('s-code')}});
+$('prev').addEventListener('click',()=>{if(i>0){i--;renderLock()}});
+$('back3').addEventListener('click',()=>{i=2;renderLock();show('s-lock')});
 document.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',()=>{team=b.dataset.team;i=0;won=[];progress();renderLock();startTimer();show('s-lock')}));
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function drawSlots(){for(let n=0;n<3;n++)$('c'+n).textContent=typed[n]??'';$('codeMsg').classList.remove('on')}
