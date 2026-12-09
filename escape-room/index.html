@@ -114,7 +114,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
 
   <section class="screen" id="s-lock">
     <p class="lead" id="lockNo"></p>
-    <p style="font-weight:800;margin:0 0 10px">Διαβάστε το πρόβλημα και τι θέλει ο συνάδελφος. Επιλέξτε το ψηφιακό εργαλείο που θα εξυπηρετήσει καλύτερα την επίλυσή του.</p>
+    <p style="font-weight:800;margin:0 0 10px">Διαβάστε το πρόβλημα και την επιδιωκόμενη βελτίωση. Επιλέξτε το ψηφιακό εργαλείο που θα εξυπηρετήσει καλύτερα την επίλυσή του.</p>
     <div class="card"><span class="field" id="field"></span><div id="scenario"></div></div>
     <p style="font-weight:800;margin:0 0 10px">Επιλέξτε ένα εργαλείο:</p>
     <div class="big" id="tools"></div>
@@ -178,7 +178,7 @@ function progress(){document.querySelectorAll('.keys span').forEach((k,n)=>k.cla
  for(let n=0;n<3;n++){const g=$('l'+n),open=n<won.length;g.style.opacity=open?0:1;g.setAttribute('transform',`translate(${110+n*40} ${open?120:150})`)}}
 function renderLock(){const q=DATA[team][i],solved=i<won.length;
  $('lockNo').textContent=`Ομάδα ${team==='A'?'Α':'Β'}, κλειδαριά ${i+1} από 3`;
- $('field').textContent=q.f;$('scenario').innerHTML='<p style="margin:6px 0"><b>Πρόβλημα:</b> '+q.p+'</p><p style="margin:6px 0 0"><b>Τι θέλει:</b> '+q.n+'</p>';
+ $('field').textContent=q.f;$('scenario').innerHTML='<p style="margin:6px 0"><b>Πρόβλημα:</b> '+q.p+'</p><p style="margin:6px 0 0"><b>Επιδιωκόμενη βελτίωση:</b> '+q.n+'</p>';
  $('tools').innerHTML=TOOLS.map((t,n)=>`<button class="btn" data-n="${n+1}"><b>${n+1}</b>${t}</button>`).join('');
  ['hint','good'].forEach(x=>$(x).classList.remove('on'));$('next').style.display='none';
  $('prev').style.display=i>0?'inline':'none';
