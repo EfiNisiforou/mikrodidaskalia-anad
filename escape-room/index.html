@@ -204,10 +204,12 @@ function tab(p){document.querySelectorAll('.pane').forEach(d=>d.classList.toggle
 $('toCard').addEventListener('click',()=>tab('p-card'));
 $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Αξιολόγηση της μάθησης'];
  const v=n=>n===0?$('f1').value.trim():[...document.querySelectorAll('#f'+(n+1)+' input:checked')].map(x=>x.value).join(', ');
+ const and=s=>{const a=s.split(', ');return a.length>1?a.slice(0,-1).join(', ')+' και '+a.at(-1):s};
  const miss=L.filter((l,n)=>!v(n));
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b> <span style="font-weight:400">Ένα μέλος της ομάδας την παρουσιάζει στην ολομέλεια σε 20 δευτερόλεπτα, διαβάζοντας από αυτή την οθόνη. Πείτε και γιατί επιλέξατε αυτό το εργαλείο.</span><div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5">'+L.map((l,n)=>'<b>'+l+':</b> '+v(n).replace(/</g,'&lt;')).join('<br>')+'</div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b> <span style="font-weight:400">Ένα μέλος της ομάδας διαβάζει στην ολομέλεια την έτοιμη φράση που ακολουθεί και προσθέτει έναν λόγο για την επιλογή του εργαλείου (20 δευτερόλεπτα).</span><div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5">'+L.map((l,n)=>'<b>'+l+':</b> '+v(n).replace(/</g,'&lt;')).join('<br>')+'</div>'
+ +'<div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5"><b>Διαβάστε στην ολομέλεια:</b><br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(v(2).toLowerCase())+'. Θα ελέγξουμε τη μάθηση με '+v(3).toLowerCase()+'. Το επιλέξαμε γιατί…» (συμπληρώστε έναν λόγο)</div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
