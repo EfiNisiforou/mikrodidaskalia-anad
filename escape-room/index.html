@@ -142,9 +142,15 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
   <div class="pane" id="p-card">
     <h2>Κάρτα σχεδιασμού</h2>
     <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>2,5 λεπτά</span></p>
-    <p class="lead">Επιλέξτε το μάθημα ενός μέλους της ομάδας. Γράφετε μόνο το πεδίο 1, τα υπόλοιπα τα επιλέγετε. Ένα μέλος παρουσιάζει την κάρτα στην ολομέλεια σε 20 δευτερόλεπτα.</p>
+    <div class="card"><b>Οδηγίες</b>
+      <ol style="margin:8px 0 0;padding-left:20px;line-height:1.45">
+        <li>Επιλέξτε το μάθημα ενός μέλους της ομάδας και γράψτε το στο πεδίο 1. Τα υπόλοιπα πεδία τα επιλέγετε.</li>
+        <li>Πατήστε «Ολοκλήρωση της κάρτας». Θα εμφανιστεί η φράση της παρουσίασής σας.</li>
+        <li>Στην ολομέλεια, ένα μέλος διαβάζει τη φράση και συμπληρώνει προφορικά το «Το επιλέξαμε γιατί…» (20 δευτερόλεπτα).</li>
+      </ol>
+    </div>
     <div class="card">
-      <label for="f1">1. Μάθημα και μαθησιακός στόχος (μία σύντομη φράση)</label><input id="f1" placeholder="π.χ. Βιολογία: αναγνωρίζουν κύτταρα">
+      <label for="f1">1. Μάθημα και μαθησιακός στόχος (μία σύντομη φράση)</label><input id="f1" placeholder="π.χ. Βιολογία, αναγνωρίζουν τα μέρη του κυττάρου">
       <label>2. Ψηφιακό εργαλείο (επιλέξτε ένα)</label><div id="f2" class="els"><label class="el"><input type="radio" name="tool" value="AhaSlides"> AhaSlides</label><label class="el"><input type="radio" name="tool" value="Mentimeter"> Mentimeter</label><label class="el"><input type="radio" name="tool" value="Wordwall"> Wordwall</label><label class="el"><input type="radio" name="tool" value="Kahoot"> Kahoot</label><label class="el"><input type="radio" name="tool" value="Padlet"> Padlet</label><label class="el"><input type="radio" name="tool" value="Genially"> Genially</label><label class="el"><input type="radio" name="tool" value="Plickers"> Plickers</label></div>
       <label>3. Στοιχεία παιχνιδοποίησης (επιλέξτε όσα θα χρησιμοποιήσετε)</label><div id="f3" class="els"><label class="el"><input type="checkbox" value="Πόντοι και κατάταξη"> Πόντοι και κατάταξη</label><label class="el"><input type="checkbox" value="Επίπεδα"> Επίπεδα</label><label class="el"><input type="checkbox" value="Άμεση ανατροφοδότηση"> Άμεση ανατροφοδότηση</label><label class="el"><input type="checkbox" value="Χρονικό όριο"> Χρονικό όριο</label><label class="el"><input type="checkbox" value="Αφήγηση"> Αφήγηση</label><label class="el"><input type="checkbox" value="Συνεργασία"> Συνεργασία</label></div>
       <label>4. Πώς θα αξιολογήσετε τη μάθηση (επιλέξτε ένα)</label><div id="f4" class="els"><label class="el"><input type="radio" name="assess" value="Κουίζ με άμεση ανατροφοδότηση"> Κουίζ με άμεση ανατροφοδότηση</label><label class="el"><input type="radio" name="assess" value="Κάρτα εξόδου"> Κάρτα εξόδου</label><label class="el"><input type="radio" name="assess" value="Παρατήρηση με κριτήρια"> Παρατήρηση με κριτήρια</label><label class="el"><input type="radio" name="assess" value="Παρουσίαση με ετεροαξιολόγηση"> Παρουσίαση με ετεροαξιολόγηση</label></div>
@@ -208,8 +214,7 @@ $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησ
  const miss=L.filter((l,n)=>!v(n));
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b> <span style="font-weight:400">Ένα μέλος της ομάδας διαβάζει στην ολομέλεια την έτοιμη φράση που ακολουθεί και προσθέτει έναν λόγο για την επιλογή του εργαλείου (20 δευτερόλεπτα).</span><div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5">'+L.map((l,n)=>'<b>'+l+':</b> '+v(n).replace(/</g,'&lt;')).join('<br>')+'</div>'
- +'<div style="font-weight:400;margin-top:10px;padding:10px;border-radius:10px;background:var(--card);line-height:1.5"><b>Διαβάστε στην ολομέλεια:</b><br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(v(2).toLowerCase())+'. Θα ελέγξουμε τη μάθηση με '+v(3).toLowerCase()+'. Το επιλέξαμε γιατί…» (συμπληρώστε έναν λόγο)</div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια (20 δευτερόλεπτα)</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(v(2).toLowerCase())+'. Θα ελέγξουμε τη μάθηση με '+v(3).toLowerCase()+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά έναν λόγο: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
