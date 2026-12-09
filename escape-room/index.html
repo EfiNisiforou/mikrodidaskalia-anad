@@ -147,7 +147,7 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
       <ol style="margin:8px 0 0;padding-left:20px;line-height:1.45">
         <li>Επιλέξτε το μάθημα ενός μέλους της ομάδας και γράψτε το στο πεδίο 1. Τα υπόλοιπα πεδία τα επιλέγετε.</li>
         <li>Πατήστε «Ολοκλήρωση της κάρτας». Θα εμφανιστεί η φράση της παρουσίασής σας.</li>
-        <li>Στην ολομέλεια, ένα μέλος διαβάζει τη φράση και συμπληρώνει προφορικά το «Το επιλέξαμε γιατί…» (20 δευτερόλεπτα).</li>
+        <li>Στην ολομέλεια, ένα μέλος διαβάζει τη φράση και συμπληρώνει προφορικά με μία πρόταση το «Το επιλέξαμε γιατί…».</li>
       </ol>
     </div>
     <div class="card">
@@ -218,7 +218,7 @@ $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησ
  if(!miss.length&&document.querySelectorAll('#f3 input:checked').length<2)miss.push('τουλάχιστον δύο στοιχεία παιχνιδοποίησης');
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια (20 δευτερόλεπτα)</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά, με μία πρόταση, έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
