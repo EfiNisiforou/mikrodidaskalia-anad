@@ -199,7 +199,7 @@ function renderLock(){const q=DATA[team][i],solved=i<won.length;
  ['hint','good'].forEach(x=>$(x).classList.remove('on'));$('next').style.display='none';
  $('prev').style.display=i>0?'inline':'none';
  if(solved){const b=document.querySelector(`#tools button[data-n="${q.a}"]`);b.classList.add('right');showGood(q.a)}}
-function showGood(n){$('good').innerHTML=`Σωστό. Η κλειδαριά ${i+1} άνοιξε. Ψηφίο για την πόρτα:<span class="digit">${n}</span>`;$('good').classList.add('on');
+function showGood(n){$('good').innerHTML=`Σωστό. ${DESC[TOOLS[n-1]]} Η κλειδαριά ${i+1} άνοιξε. Ψηφίο για την πόρτα:<span class="digit">${n}</span>`;$('good').classList.add('on');
  $('next').textContent=i<2?'Επόμενη κλειδαριά':'Πάμε στην πόρτα';$('next').style.display='flex'}
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('good').classList.contains('on'))return;
  const q=DATA[team][i],n=+b.dataset.n;
