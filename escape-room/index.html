@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arial,"Liberat
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.els{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.el{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.92em;margin:0}.el input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -33,7 +34,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .tabs button[aria-selected=true]{background:var(--brass);border-color:var(--brass);color:#fff}
 .pane{display:none}.pane.on{display:block}
 label{display:block;font-weight:700;margin:12px 0 4px}
-textarea,input{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea,input:not([type=checkbox]){width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{background:var(--brass);color:#fff;text-align:start;padding:8px}td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
 .chip{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}.chip svg{width:20px;height:18px;fill:var(--brass);color:var(--brass)}.chip .t{color:var(--brass)}
 .kick{color:var(--brass);font-weight:700;font-size:13px;letter-spacing:.06em;margin:0}
@@ -90,8 +91,8 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
   <section class="screen on" id="s-start">
     <h2>Η αποστολή σας</h2>
     <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>4 λεπτά</span></p>
-    <p class="lead">Τρεις συνάδελφοι από διαφορετικά πεδία θέλουν περισσότερη διάδραση στο μάθημά τους. Βρείτε το κατάλληλο ψηφιακό εργαλείο για τον καθένα, ανοίξτε τις τρεις κλειδαριές και ξεκλειδώστε την πόρτα.</p>
-    <div class="card"><b>Ρόλοι:</b> ένας κρατά το κινητό, ένας γράφει στην κάρτα, ένας παρουσιάζει. Κάθε κλειδαριά την ανοίγει άλλο μέλος.</div>
+    <p class="lead">Τρεις συνάδελφοι από διαφορετικά γνωστικά αντικείμενα θέλουν περισσότερη διάδραση στο μάθημά τους. Επιλέξτε το κατάλληλο ψηφιακό εργαλείο για τον καθένα. Κάθε σωστή επιλογή ανοίγει μία κλειδαριά και δίνει ένα ψηφίο του κωδικού της πόρτας.</p>
+    <div class="card"><b>Χρόνος:</b> περίπου 1,5 λεπτό για τις κλειδαριές και 2,5 λεπτά για την κάρτα σχεδιασμού. Ένα κινητό ανά ομάδα, οι αποφάσεις παίρνονται από κοινού.</div>
     <div class="big">
       <button class="btn primary" data-team="A">Είμαστε η Ομάδα Α</button>
       <button class="btn primary" data-team="B">Είμαστε η Ομάδα Β</button>
@@ -109,31 +110,31 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
   </section>
 
   <section class="screen" id="s-code">
-    <h2>Η πόρτα θέλει κωδικό</h2>
-    <p class="lead">Βάλτε τα τρία ψηφία που κερδίσατε, με τη σειρά.</p>
+    <h2>Ο κωδικός της πόρτας</h2>
+    <p class="lead">Πληκτρολογήστε τα τρία ψηφία με τη σειρά των κλειδαριών.</p>
     <div class="slots"><div id="c0"></div><div id="c1"></div><div id="c2"></div></div>
     <div class="pad" id="pad"></div>
     <div class="msg hint" id="codeMsg">Λάθος κωδικός. Θυμηθείτε τη σειρά των κλειδαριών.</div>
   </section>
 
   <section class="screen" id="s-done">
-    <h2>Η πόρτα άνοιξε!</h2>
-    <p class="lead">Τώρα σχεδιάστε μία δραστηριότητα για ένα πραγματικό μάθημα.</p>
+    <h2>Η πόρτα άνοιξε</h2>
+    <p class="lead">Σχεδιάστε τώρα μία δραστηριότητα διάδρασης για ένα από τα μαθήματά σας.</p>
     <button class="btn primary" id="toCard" style="width:100%">Άνοιγμα της κάρτας σχεδιασμού</button>
   </section>
 
   <div class="pane" id="p-card">
     <h2>Κάρτα σχεδιασμού</h2>
-    <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>1,5 λεπτό</span></p>
-    <p class="lead">Διαλέξτε το μάθημα ενός μέλους. Ο εκπρόσωπος τη διαβάζει στην ολομέλεια σε 40 δευτερόλεπτα.</p>
+    <p class="chip"><span><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><circle cx="22" cy="8" r="3.5"/><circle cx="16" cy="6" r="4"/><path d="M2 21c0-3.5 3-6 8-6 1.5 0 2.8.2 3.8.7C12 17 11 19 11 21zM30 21c0-3.5-3-6-8-6-1.5 0-2.8.2-3.8.7C20 17 21 19 21 21zM8 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Ομαδικά</span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 6h2.5v6.2l4 2.3-1.2 2-5.3-3z"/></svg>2,5 λεπτά</span></p>
+    <p class="lead">Επιλέξτε το μάθημα ενός μέλους της ομάδας. Ένα μέλος παρουσιάζει την κάρτα στην ολομέλεια σε 40 δευτερόλεπτα.</p>
     <div class="card">
-      <label for="f1">1. Μάθημα και στόχος (ένα ρήμα)</label><input id="f1">
-      <label for="f2">2. Εργαλείο</label><input id="f2">
-      <label for="f3">3. Τέσσερα στοιχεία παιχνιδοποίησης που θα βάλετε</label><input id="f3" placeholder="π.χ. χρονικό όριο, πόντοι, …">
-      <label for="f4">4. Πώς θα ξέρω ότι έμαθαν</label><textarea id="f4" rows="2"></textarea>
+      <label for="f1">1. Μάθημα και μαθησιακός στόχος</label><input id="f1" placeholder="π.χ. Βιολογία: αναγνωρίζουν κύτταρα">
+      <label for="f2">2. Ψηφιακό εργαλείο</label><input id="f2">
+      <label>3. Στοιχεία παιχνιδοποίησης (επιλέξτε όσα θα χρησιμοποιήσετε)</label><div id="f3" class="els"><label class="el"><input type="checkbox" value="Πόντοι και κατάταξη"> Πόντοι και κατάταξη</label><label class="el"><input type="checkbox" value="Επίπεδα"> Επίπεδα</label><label class="el"><input type="checkbox" value="Άμεση ανατροφοδότηση"> Άμεση ανατροφοδότηση</label><label class="el"><input type="checkbox" value="Χρονικό όριο"> Χρονικό όριο</label><label class="el"><input type="checkbox" value="Αφήγηση"> Αφήγηση</label><label class="el"><input type="checkbox" value="Συνεργασία"> Συνεργασία</label></div>
+      <label for="f4">4. Πώς θα ελέγξετε τη μάθηση</label><textarea id="f4" rows="2"></textarea>
     </div>
     <button class="btn primary" id="copy" style="width:100%">Αντιγραφή της κάρτας</button>
-    <div class="msg good" id="copied">Αντιγράφηκε. Μπορείτε να την επικολλήσετε όπου θέλετε.</div>
+    <div class="msg good" id="copied">Η κάρτα αντιγράφηκε.</div>
 
   <p class="small">Δεν αποθηκεύεται κανένα στοιχείο. <button class="link" id="reset">Από την αρχή</button></p>
 </main>
@@ -143,13 +144,13 @@ h2{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 10px;text-wrap:b
 const TOOLS=["Kahoot","Padlet","Mentimeter","Genially","Wordwall"];
 const DATA={
  A:[
-  {f:"Βιολογία",t:"Η βιολόγος θέλει σε 1 λεπτό να δει τι θυμούνται 60 φοιτητές από το προηγούμενο μάθημα, ανώνυμα, ως σύννεφο λέξεων.",a:3,h:"Ποιο εργαλείο χρησιμοποιήσαμε μόλις στην αίθουσα για τις λέξεις σας;"},
-  {f:"Αγγλική γλώσσα",t:"Ο καθηγητής αγγλικών θέλει οι φοιτητές να ταιριάξουν 20 phrasal verbs με τη σημασία τους, ατομικά και με άμεση διόρθωση.",a:5,h:"Ψάξτε εργαλείο με έτοιμα παιχνίδια αντιστοίχισης."},
-  {f:"Δημοσιογραφία",t:"Η δημοσιογράφος θέλει οι φοιτητές, σε ομάδες, να ξεσκεπάσουν μια ψευδή είδηση βήμα βήμα, μέσα από μια ιστορία με κλειδαριές.",a:4,h:"Μέσα σε τι είδους δραστηριότητα βρίσκεστε αυτή τη στιγμή;"}],
+  {f:"Βιολογία",t:"Η καθηγήτρια βιολογίας θέλει να δει σε ένα λεπτό, ανώνυμα και ως σύννεφο λέξεων, τι θυμούνται 60 φοιτητές από το προηγούμενο μάθημα.",a:3,h:"Ποιο εργαλείο φτιάχνει σύννεφα λέξεων, όπως το AhaSlides που χρησιμοποιήσαμε;"},
+  {f:"Αγγλική γλώσσα",t:"Ο καθηγητής αγγλικών θέλει οι φοιτητές να αντιστοιχίσουν ατομικά 20 phrasal verbs με τη σημασία τους και να βλέπουν αμέσως αν απάντησαν σωστά.",a:5,h:"Αναζητήστε εργαλείο με έτοιμα παιχνίδια αντιστοίχισης."},
+  {f:"Δημοσιογραφία",t:"Η καθηγήτρια δημοσιογραφίας θέλει οι φοιτητές να εντοπίσουν σε ομάδες, βήμα προς βήμα, μια ψευδή είδηση μέσα από ένα διαδραστικό σενάριο με κλειδαριές.",a:4,h:"Σε τι είδους δραστηριότητα συμμετέχετε αυτή τη στιγμή;"}],
  B:[
-  {f:"Δημοσιογραφία",t:"Ο δημοσιογράφος θέλει ανώνυμη ψηφοφορία για το αν ένας τίτλος είναι clickbait, με ζωντανά αποτελέσματα και χωρίς βαθμούς.",a:3,h:"Ποιο εργαλείο δεν μετράει πόντους και δείχνει τα αποτελέσματα ζωντανά;"},
-  {f:"Φυσικές επιστήμες",t:"Ο φυσικός θέλει ζωντανό κουίζ ταχύτητας για επανάληψη, με πόντους και πίνακα κατάταξης.",a:1,h:"Ποιο εργαλείο είναι γνωστό για τον πίνακα κατάταξης;"},
-  {f:"Βιολογία",t:"Η βιολόγος θέλει κάθε ομάδα να ανεβάζει φωτογραφία από το μικροσκόπιο σε έναν κοινό τοίχο και να σχολιάζει τις άλλες.",a:2,h:"Ποιο εργαλείο μοιάζει με ψηφιακό πίνακα ανακοινώσεων;"}]
+  {f:"Δημοσιογραφία",t:"Ο καθηγητής δημοσιογραφίας θέλει ανώνυμη ψηφοφορία για το αν ένας τίτλος είναι παραπλανητικός (clickbait), με αποτελέσματα σε πραγματικό χρόνο και χωρίς βαθμολογία.",a:3,h:"Ποιο εργαλείο δείχνει τα αποτελέσματα σε πραγματικό χρόνο χωρίς να μετρά πόντους;"},
+  {f:"Φυσική",t:"Ο καθηγητής φυσικής θέλει ένα ζωντανό κουίζ ταχύτητας για επανάληψη, με πόντους και πίνακα κατάταξης.",a:1,h:"Ποιο εργαλείο είναι γνωστό για τον πίνακα κατάταξης;"},
+  {f:"Βιολογία",t:"Η καθηγήτρια βιολογίας θέλει κάθε ομάδα να αναρτά μια φωτογραφία από το μικροσκόπιο σε κοινό ψηφιακό πίνακα και να σχολιάζει τις αναρτήσεις των άλλων ομάδων.",a:2,h:"Ποιο εργαλείο λειτουργεί σαν ψηφιακός πίνακας ανακοινώσεων;"}]
 };
 let team=null,i=0,won=[],typed=[],left=240,tick=null;
 const $=id=>document.getElementById(id);
@@ -167,7 +168,7 @@ function renderLock(){const q=DATA[team][i];
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('good').classList.contains('on'))return;
  const q=DATA[team][i],n=+b.dataset.n;
  if(n===q.a){b.classList.add('right');$('hint').classList.remove('on');won.push(n);progress();
-  $('good').innerHTML=`Σωστά! Ψηφίο κωδικού:<span class="digit">${n}</span>`;$('good').classList.add('on');
+  $('good').innerHTML=`Σωστό. Ψηφίο του κωδικού:<span class="digit">${n}</span>`;$('good').classList.add('on');
   $('next').textContent=i<2?'Επόμενη κλειδαριά':'Πάμε στην πόρτα';$('next').style.display='flex'}
  else{b.classList.add('wrong');b.disabled=true;$('hint').textContent='Υπόδειξη: '+q.h;$('hint').classList.add('on')}});
 $('next').addEventListener('click',()=>{if(i<2){i++;renderLock()}else{typed=[];drawSlots();show('s-code')}});
@@ -181,8 +182,8 @@ $('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.datase
 $('reset').addEventListener('click',()=>{clearInterval(tick);team=null;won=[];typed=[];progress();$('leaf').style.transform='';$('timer').textContent='4:00';$('timer').classList.remove('warn');show('s-start')});
 function tab(p){document.querySelectorAll('.pane').forEach(d=>d.classList.toggle('on',d.id===p));if(p==='p-card'){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('.door').style.display='none'}else{document.querySelector('.door').style.display=''}window.scrollTo({top:0})}
 $('toCard').addEventListener('click',()=>tab('p-card'));
-$('copy').addEventListener('click',()=>{const L=['Μάθημα και στόχος','Εργαλείο','Τέσσερα στοιχεία παιχνιδοποίησης','Πώς θα ξέρω ότι έμαθαν'];
- const t='Κάρτα σχεδιασμού'+(team?' Ομάδα '+(team==='A'?'Α':'Β'):'')+'\n'+L.map((l,n)=>l+': '+$('f'+(n+1)).value).join('\n');
+$('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησιακός στόχος','Ψηφιακό εργαλείο','Στοιχεία παιχνιδοποίησης','Έλεγχος της μάθησης'];
+ const t='Κάρτα σχεδιασμού'+(team?' Ομάδα '+(team==='A'?'Α':'Β'):'')+'\n'+L.map((l,n)=>l+': '+(n===2?[...document.querySelectorAll('#f3 input:checked')].map(x=>x.value).join(', '):$('f'+(n+1)).value)).join('\n');
  try{navigator.clipboard.writeText(t).then(()=>$('copied').classList.add('on'),()=>{})}catch(e){}});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
