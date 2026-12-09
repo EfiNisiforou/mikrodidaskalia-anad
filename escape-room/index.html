@@ -204,7 +204,7 @@ document.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',(
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function drawSlots(){for(let n=0;n<3;n++)$('c'+n).textContent=typed[n]??'';$('codeMsg').classList.remove('on')}
 $('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k===undefined)return;
- if(k==='⌫')typed.pop();else if(k==='✓'){if(typed.join('')===won.join('')){clearInterval(tick);$('leaf').style.transform='perspective(400px) rotateY(-70deg)';const f=firstWrong.filter(x=>x===0).length;$('score').innerHTML='Σωστή επιλογή με την πρώτη προσπάθεια: <b>'+f+' από 3</b> σενάρια.';show('s-done');return}else{$('codeMsg').classList.add('on');typed=[];}}
+ if(k==='⌫')typed.pop();else if(k==='✓'){if(typed.join('')===won.join('')){clearInterval(tick);$('leaf').style.transform='perspective(400px) rotateY(-70deg)';const f=firstWrong.filter(x=>x===0).length;$('score').innerHTML='Ανατροφοδότηση για την ομάδα σας: σωστή επιλογή με την πρώτη προσπάθεια σε '+f+' από 3 σενάρια.';show('s-done');return}else{$('codeMsg').classList.add('on');typed=[];}}
  else if(typed.length<3)typed.push(k);
  for(let n=0;n<3;n++)$('c'+n).textContent=typed[n]??''});
 $('reset').addEventListener('click',()=>{clearInterval(tick);team=null;won=[];typed=[];progress();$('leaf').style.transform='';$('timer').textContent='4:00';$('timer').classList.remove('warn');show('s-start')});
@@ -219,7 +219,7 @@ $('copy').addEventListener('click',()=>{const L=['Μάθημα και μαθησ
  if(!miss.length&&document.querySelectorAll('#f3 input:checked').length<2)miss.push('τουλάχιστον δύο στοιχεία παιχνιδοποίησης');
  if(miss.length){$('copied').className='msg hint on';$('copied').innerHTML='Συμπληρώστε ακόμη: '+miss.join(', ')+'.';return}
  $('copied').className='msg good on';
- $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια</b><br>Σωστή επιλογή με την πρώτη προσπάθεια: '+firstWrong.filter(x=>x===0).length+' από 3 σενάρια.<br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά, με μία πρόταση, έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
+ $('copied').innerHTML='<b>Η κάρτα σας είναι έτοιμη.</b><div style="font-weight:400;margin-top:10px;padding:12px;border-radius:10px;background:var(--card);line-height:1.55"><b>Παρουσίαση στην ολομέλεια</b><br>Ένα μέλος διαβάζει:<br>«Μάθημα και στόχος: '+v(0).replace(/</g,'&lt;')+'. Θα χρησιμοποιήσουμε το '+v(1)+', με '+and(acc(v(2)))+'. Θα ελέγξουμε τη μάθηση με '+acc(v(3))+'. <b style="color:var(--hot)">Το επιλέξαμε γιατί…</b>»<br><span style="color:var(--mute)">Συμπληρώστε προφορικά, με μία πρόταση, έναν λόγο με βάση τον διδακτικό σκοπό: τι κερδίζουν οι φοιτητές σε συμμετοχή, κατανόηση ή ενδιαφέρον.</span></div>';
  $('copied').scrollIntoView({behavior:'smooth',block:'start'})});
 $('reset').addEventListener('click',()=>tab('p-escape'));
 }
